@@ -1,0 +1,5 @@
+nvcc -O2 -std=c++17 -I. -arch=native -o bin/m2_first_kernel/02_vector_add_um m2_first_kernel/02_vector_add_um.cu
+./bin/m2_first_kernel/02_vector_add_um
+搬运 + kernel + 读回: 94.9 ms
+PASS
+rm bin/m2_first_kernel/02_vector_add_um

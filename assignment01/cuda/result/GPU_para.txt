@@ -1,0 +1,11 @@
+nvcc -O2 -std=c++17 -I. -arch=native -o bin/m0_env/02_device_query m0_env/02_device_query.cu
+./bin/m0_env/02_device_query
+GPU 型号            : NVIDIA GeForce RTX 3050 4GB Laptop GPU
+compute capability  : 8.6
+SM 数量             : 20
+warp 大小           : 32
+shared mem / block  : 49152
+max threads / SM    : 1536
+global mem          : 4294508544
+max threads / block : 1024
+rm bin/m0_env/02_device_query

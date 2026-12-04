@@ -40,11 +40,71 @@
 
 __global__ void reduce_interleaved(const float *in, float *out) {
     // TODO：从这里开始写（交错配对版本）
+    __shared__ float buf[BLOCK];
+    int tid = threadIdx.x;
+    int bid = blockIdx.x;
+    buf[tid] = in[bid * BLOCK + tid];
+    __syncthreads();
+    for (int s = 1; s < blockDim.x; s *= 2) {
+        if (tid % (2 * s) == 0) {
+            buf[tid] += buf[tid + s]; 
+        }
+        __syncthreads();
+    }
+    if (tid == 0) {
+        out[bid] = buf[0];
+    }
 }
 
 __global__ void reduce_contiguous(const float *in, float *out) {
     // TODO：从这里开始写（连续配对版本）
+    __shared__ float buf[BLOCK];
+    int tid = threadIdx.x;
+    int bid = blockIdx.x;
+    buf[tid] = in[bid * BLOCK + tid];
+    __syncthreads();
+    for (int s = blockDim.x / 2; s > 0; s /= 2) {
+        if (tid < s) {
+            buf[tid] += buf[tid + s];
+        }
+        __syncthreads();
+    }
+    if (tid == 0) {
+        out[bid] = buf[0];
+    }
+
 }
+// __shfl_down_sync__,256 个线程压缩到一个warp内
+
+__global__ void reduce_shuffle(const float *in, float *out) {
+    // TODO：从这里开始写（shuffle 版）
+    __shared__ float buf[BLOCK];
+    int tid = threadIdx.x;
+    int bid = blockIdx.x;
+    buf[tid] = in[bid * BLOCK + tid];
+    __syncthreads();
+    for(int s = 32 ; s < blockDim.x; s += 32){
+        if(tid < 32){
+            buf[tid] += buf[tid + s];
+        }
+    }
+    if(tid < 32){
+        float value = buf[tid];
+        for(int offset = 16; offset > 0; offset /= 2){
+            value += __shfl_down_sync(0xffffffff, value, offset);
+        }
+        buf[tid] = value;
+    }
+    if (tid == 0)
+    {
+        out[bid] = buf[0];
+    }
+    
+    
+
+}
+
+
 
 // ---------------- 以下是判测与计时，不要修改 ----------------
 
@@ -96,11 +156,15 @@ int main() {
 
     float ms_i = run_one(reduce_interleaved, "interleaved", d_in, d_out, h_out,
                          h_partial, nblocks);
+    float ms_s = run_one(reduce_shuffle, "shuffle", d_in, d_out, h_out,
+                         h_partial, nblocks);
     float ms_c = run_one(reduce_contiguous, "contiguous ", d_in, d_out, h_out,
                          h_partial, nblocks);
     // 阈值 1.5x：A100 实测 2.22x、V100 实测 2.33x，两版写成一样时是 ~1x。
     float ratio = report_speedup("interleaved / contiguous", ms_i, ms_c, 1.5f,
                                  "两版耗时几乎一样，检查是不是写成同一个实现了");
+    float shuffle_ratio = report_speedup("shuffle / contiguous", ms_s, ms_c, 1.5f,
+                                         "shuffle 版本耗时应该比 contiguous 版本更少");
 
     char metrics[192];
     snprintf(metrics, sizeof(metrics),

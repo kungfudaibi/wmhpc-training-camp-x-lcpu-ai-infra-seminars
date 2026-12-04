@@ -1,0 +1,106 @@
+nvcc -O2 -std=c++17 -I. -arch=native -o bin/m0_env/01_hello m0_env/01_hello.cu
+./bin/m0_env/01_hello
+hello from block 1, thread 0
+hello from block 1, thread 1
+hello from block 1, thread 2
+hello from block 1, thread 3
+hello from block 1, thread 4
+hello from block 1, thread 5
+hello from block 1, thread 6
+hello from block 1, thread 7
+hello from block 3, thread 0
+hello from block 3, thread 1
+hello from block 3, thread 2
+hello from block 3, thread 3
+hello from block 3, thread 4
+hello from block 3, thread 5
+hello from block 3, thread 6
+hello from block 3, thread 7
+hello from block 0, thread 0
+hello from block 0, thread 1
+hello from block 0, thread 2
+hello from block 0, thread 3
+hello from block 0, thread 4
+hello from block 0, thread 5
+hello from block 0, thread 6
+hello from block 0, thread 7
+hello from block 2, thread 0
+hello from block 2, thread 1
+hello from block 2, thread 2
+hello from block 2, thread 3
+hello from block 2, thread 4
+hello from block 2, thread 5
+hello from block 2, thread 6
+hello from block 2, thread 7
+rm bin/m0_env/01_hello
+nvcc -O2 -std=c++17 -I. -arch=native -o bin/m0_env/01_hello m0_env/01_hello.cu
+./bin/m0_env/01_hello
+hello from block 1, thread 0
+hello from block 1, thread 1
+hello from block 1, thread 2
+hello from block 1, thread 3
+hello from block 1, thread 4
+hello from block 1, thread 5
+hello from block 1, thread 6
+hello from block 1, thread 7
+hello from block 3, thread 0
+hello from block 3, thread 1
+hello from block 3, thread 2
+hello from block 3, thread 3
+hello from block 3, thread 4
+hello from block 3, thread 5
+hello from block 3, thread 6
+hello from block 3, thread 7
+hello from block 0, thread 0
+hello from block 0, thread 1
+hello from block 0, thread 2
+hello from block 0, thread 3
+hello from block 0, thread 4
+hello from block 0, thread 5
+hello from block 0, thread 6
+hello from block 0, thread 7
+hello from block 2, thread 0
+hello from block 2, thread 1
+hello from block 2, thread 2
+hello from block 2, thread 3
+hello from block 2, thread 4
+hello from block 2, thread 5
+hello from block 2, thread 6
+hello from block 2, thread 7
+rm bin/m0_env/01_hello
+result3
+nvcc -O2 -std=c++17 -I. -arch=native -o bin/m0_env/01_hello m0_env/01_hello.cu
+./bin/m0_env/01_hello
+hello from block 0, thread 0
+hello from block 0, thread 1
+hello from block 0, thread 2
+hello from block 0, thread 3
+hello from block 0, thread 4
+hello from block 0, thread 5
+hello from block 0, thread 6
+hello from block 0, thread 7
+hello from block 2, thread 0
+hello from block 2, thread 1
+hello from block 2, thread 2
+hello from block 2, thread 3
+hello from block 2, thread 4
+hello from block 2, thread 5
+hello from block 2, thread 6
+hello from block 2, thread 7
+hello from block 1, thread 0
+hello from block 1, thread 1
+hello from block 1, thread 2
+hello from block 1, thread 3
+hello from block 1, thread 4
+hello from block 1, thread 5
+hello from block 1, thread 6
+hello from block 1, thread 7
+hello from block 3, thread 0
+hello from block 3, thread 1
+hello from block 3, thread 2
+hello from block 3, thread 3
+hello from block 3, thread 4
+hello from block 3, thread 5
+hello from block 3, thread 6
+hello from block 3, thread 7
+rm bin/m0_env/01_hello

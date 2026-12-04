@@ -8,9 +8,12 @@
 
 __global__ void vectorAdd(const float *a, const float *b, float *c, int n) {
     int idx = threadIdx.x + blockIdx.x * blockDim.x;
-    if (idx < n) c[idx] = a[idx] + b[idx];
+    if (idx < n) {
+        for (int i = idx; i < n; i += blockDim.x * gridDim.x) {
+            c[i] = a[i] + b[i];
+        }
+    }
 }
-
 int main() {
     const int n = 1 << 24;  // 16M 元素，远多于 64 * 256 = 16384 个线程
     size_t bytes = (size_t)n * sizeof(float);
